@@ -1,6 +1,67 @@
+/* --- Body background --- */
 body {
-  background: #1e1e1e;
-  color: red;
-  font-family: copperplate;
+  position: relative;
+  min-height: 100vh;
+  margin: 0;
+  padding-top: 50px;
+  background-color: #820000;
+  color: black;
+  font-family: "Copperplate", "Copperplate Gothic", sans-serif;
   text-align: center;
+}
+
+/* --- H1 greeting --- */
+#greeting {
+  position: absolute;        /* start absolute in center */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: black;
+  animation: greetingSequence 4s forwards;
+}
+
+/* --- .dindon animation --- */
+.dindon {
+  color: white;
+  animation: dindonSequence 4s forwards;
+}
+
+/* --- .front animation --- */
+.front {
+  color: black;
+  animation: frontSequence 4s forwards;
+}
+
+/* --- Keyframes --- */
+
+/* #greeting sequence: center -> animation -> back to top */
+@keyframes greetingSequence {
+  0%   { top: 0%; transform: translateX(-50%) scale(0.1); opacity: 1; color: black; }
+  50%  { top: 0%; transform: translateX(-50%); opacity: 0.2; color: black; }
+  60%  { top: 0%; transform: translateX(-50%); opacity: 0.5; color: #black; }
+  75%  { top: 0%; transform: translateX(-50%) scale(1);   opacity: 0; color: #black; }
+79% { top: 50%; transform: translateX(-50%) scale(5);   opacity: 0; color: #white; }
+  80%  { top: 50%; transform: translateX(-50%) scale(5);   opacity: 1; color: #white; }
+  90%  { top: 50%; transform: translateX(-50%) scale(5); opacity: 1; color: #white; }
+  99.9% { top: 0%;  transform: translateX(-50%) scale(1); opacity: 1; color: black; }
+ 100% { top: 0%;  transform: translateX(-50%) scale(1); opacity: 1; color: black; }
+}
+
+/* .dindon sequence: slide in from left, grow, fade out */
+@keyframes dindonSequence {
+  0%   { transform: translateX(-100%) scale(1); opacity: 0; }
+  70%  { transform: translateX(0) scale(1); opacity: 1; }
+  80%  { transform: translateX(0) scale(3); opacity: 1; }
+  100% { transform: translateX(0) scale(1.5); opacity: 1; }
+}
+
+/* .front sequence: slide in from right, move down, fade, back to center, grow/shrink */
+@keyframes frontSequence {
+  0%   { transform: translateX(100%) scale(1); opacity: 0; }
+  20%  { transform: translateX(0) scale(1); opacity: 1; }
+  30%  { transform: translateY(100vh) scale(1); opacity: 1; }
+  40%  { transform: translateY(100vh) scale(1); opacity: 0; }
+  70%  { transform: translateX(0) scale(1); opacity: 1; }
+  80%  { transform: translateX(0) scale(3); opacity: 1; }
+  100% { transform: translateX(0) scale(1.5); opacity: 1; }
 }
